@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Neue Haas Display";
+  src: url("/fonts/NeueHaasDisplayLight.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Haas Display";
+  src: url("/fonts/NeueHaasDisplayRoman.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Haas Display";
+  src: url("/fonts/NeueHaasDisplayMedium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Haas Display";
+  src: url("/fonts/NeueHaasDisplayBold.ttf") format("truetype");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sg-green: #235939;
+  --sg-green-light: #2d7a4a;
+  --sg-bg: #0a0f0d;
+  --sg-bg-card: #111916;
+  --sg-bg-input: #0d1410;
+  --sg-border: #1e2e25;
+  --sg-text: #e8ede9;
+  --sg-text-muted: #8a9b8f;
+  --sg-accent: #3ecf8e;
+}
+
+@theme inline {
+  --color-sg-green: var(--sg-green);
+  --color-sg-green-light: var(--sg-green-light);
+  --color-sg-bg: var(--sg-bg);
+  --color-sg-card: var(--sg-bg-card);
+  --color-sg-input: var(--sg-bg-input);
+  --color-sg-border: var(--sg-border);
+  --color-sg-text: var(--sg-text);
+  --color-sg-muted: var(--sg-text-muted);
+  --color-sg-accent: var(--sg-accent);
+}
+
+body {
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: "Neue Haas Display", system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sg-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sg-border);
+  border-radius: 3px;
+}
+
+/* Number input hide arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
