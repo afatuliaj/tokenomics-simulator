@@ -1,5 +1,7 @@
 # Tokenomics Simulator
 
+[![CI](https://github.com/afatuliaj/tokenomics-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/afatuliaj/tokenomics-simulator/actions/workflows/ci.yml)
+
 **Live demo:** [tokenomics-production-99cb1593.up.railway.app](https://tokenomics-production-99cb1593.up.railway.app)
 
 Full-stack containerised token-economy modelling web application built with **Python**, **FastAPI**, **Pydantic**, **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4**, **Recharts**, **Zustand**, **Docker**, and **Railway**.
@@ -24,6 +26,7 @@ flowchart TD
 - **Coherent 9-path scenario modelling ([engine/models.py](engine/models.py)):** Evaluates Conservative (50%), Moderate (75%), and Aggressive (100%) sell-through assumptions across `-3%`, `0%`, and `+3%` monthly user-growth offsets, sharing a deterministic RNG seed per scenario so confidence bands stay ordered without crossing.
 - **Interactive 4-step workflow and five Recharts views ([frontend/src/components/](frontend/src/components/)):** Guided setup (`TokenSetup`, `Allocations`, `BuyPressure`, `Results`) backed by Zustand state management, outputting price trajectories with confidence ribbons, buy vs sell pressure, cumulative stacked supply emissions by stakeholder group, sustain-pressure metrics, and team/revenue charts.
 - **Stateless, zero-secret runtime ([api.py](api.py)):** No database, authentication gate, or third-party credentials needed; strict Pydantic input bounds (including allocation totals verified to 100%) with OpenAPI docs disabled in production.
+- **Automated GitHub Actions CI pipeline ([.github/workflows/ci.yml](.github/workflows/ci.yml)):** Runs Python compile checks, a 720-day CPMM simulation smoke test, Next.js static export + TypeScript build verification, and a multi-stage Docker build on every push.
 
 ## Simulation scenarios and defaults
 
